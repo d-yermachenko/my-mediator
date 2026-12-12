@@ -1,20 +1,21 @@
 name: Publish to NuGet.org
 
 on: workflow_dispatch
-    
-   
+
+
 
 permissions:
   contents: read
 
 jobs:
+
   publish:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-      
+
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
       with:
@@ -22,31 +23,38 @@ jobs:
           11.0.x
           10.0.x
           9.0.x
+          8.0.x
 
-        
+
     - name: Restore dependencies
       run: dotnet restore
-      
+
     - name: Build
       run: dotnet build --configuration Release --no-restore
-      
+
     - name: Test
       run: dotnet test --configuration Release --no-build --verbosity normal
-      
+
     - name: Pack DyoMediator.Abstraction
       run: dotnet pack DyoMediator.Abstraction/DyoMediator.Abstraction.csproj --configuration Release --no-build --output ./artifacts
-      
+
     - name: Pack DyoMediator.Mediator
       run: dotnet pack DyoMediator.Mediator/DyoMediator.Mediator.csproj --configuration Release --no-build --output ./artifacts
-      
+
     - name: Pack DyoMediator.Decorators
       run: dotnet pack DyoMediator.Decorators/DyoMediator.Decorators.csproj --configuration Release --no-build --output ./artifacts
 
     - name: Pack DyoMediator.Notifications
       run: dotnet pack DyoMediator.Notifications/DyoMediator.Notifications.csproj --configuration Release --no-build --output ./artifacts
-      
+
+    - name: NuGet login (OIDC → temp API key)
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
     - name: Publish to GitHub Packages
-      shell: pwsh      
+      shell: pwsh
       run: |
         foreach($file in (Get-ChildItem ./artifacts/ -Recurse -Include *.nupkg)) {
               dotnet nuget push $file --api-key ${{ secrets.NUGET_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
