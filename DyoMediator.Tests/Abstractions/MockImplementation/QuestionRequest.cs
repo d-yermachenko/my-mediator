@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities;
-using DyoMediator.Abstraction;
+﻿using DyoMediator.Abstraction;
 
 namespace DyoMediator.Tests.Abstractions.MockImplementation;
 

@@ -8,6 +8,8 @@ namespace DyoMediator.Tests;
 
 public class TestBehavioursAndDecorators
 {
+    private CancellationToken _cancellationToken = TestContext.Current.CancellationToken;
+
     [Fact]
     public async Task Request_Has_Behaviour_And_Decorator()
     {
@@ -26,7 +28,7 @@ public class TestBehavioursAndDecorators
         var myMediator = serviceProvider.GetRequiredService<IMyMediator>();
         SumRequest sumRequest = new(2, 2);
 
-        var result = await myMediator.SendAsync<SumRequest, SumResponse>(sumRequest);
+        var result = await myMediator.SendAsync<SumRequest, SumResponse>(sumRequest, _cancellationToken);
 
         Assert.NotNull(result);
         Assert.Equal(16, result.Result);
@@ -51,7 +53,7 @@ public class TestBehavioursAndDecorators
         var myMediator = serviceProvider.GetRequiredService<IMyMediator>();
         SumRequest sumRequest = new(2, 2);
 
-        var result = await myMediator.SendAsync<SumRequest, SumResponse>(sumRequest);
+        var result = await myMediator.SendAsync<SumRequest, SumResponse>(sumRequest, _cancellationToken);
 
         Assert.NotNull(result);
         Assert.Equal(64, result.Result);

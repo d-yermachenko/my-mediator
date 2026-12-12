@@ -23,7 +23,7 @@ public class TestIntegrationEventHandlers
         var evt = new DummyIntegrationEvent(Guid.NewGuid(), DateTime.UtcNow, "desc");
 
         // Act
-        await publisher.PublishAsync(evt, CancellationToken.None);
+        await publisher.PublishAsync(evt, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Single(sideEffects.ProcessedEvents);

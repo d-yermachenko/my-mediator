@@ -8,6 +8,7 @@ namespace DyoMediator.Tests.Requests;
 
 public class TestAddCommandStyleRequests
 {
+    private CancellationToken _cancellationToken = TestContext.Current.CancellationToken;
 
     [Fact]
     public async Task Command_Executes_Solo()
@@ -24,7 +25,7 @@ public class TestAddCommandStyleRequests
         FooWritingCommand fooWritingCommand = new("Here we writing foo");
         ISomeExternalService someExternalService = serviceProvider.GetRequiredService<ISomeExternalService>();
         // Act
-        await myMediator.SendAsync(fooWritingCommand);
+        await myMediator.SendAsync(fooWritingCommand, _cancellationToken);
         // Assert
         Assert.NotEmpty(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"));
         Assert.Equal(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"), fooWritingCommand.Value);
@@ -51,7 +52,7 @@ public class TestAddCommandStyleRequests
         FooWritingCommand fooWritingCommand = new("Here we writing foo");
         ISomeExternalService someExternalService = serviceProvider.GetRequiredService<ISomeExternalService>();
 
-        await myMediator.SendAsync(fooWritingCommand);
+        await myMediator.SendAsync(fooWritingCommand, _cancellationToken);
 
         Assert.NotEmpty(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"));
         Assert.Equal(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"), fooWritingCommand.Value);
@@ -75,7 +76,7 @@ public class TestAddCommandStyleRequests
         ISomeExternalService someExternalService = serviceProvider.GetRequiredService<ISomeExternalService>();
 
         // Act
-        await myMediator.SendAsync(fooWritingCommand);
+        await myMediator.SendAsync(fooWritingCommand, _cancellationToken);
 
         // Assert
         Assert.NotEmpty(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"));
@@ -100,7 +101,7 @@ public class TestAddCommandStyleRequests
         ISomeExternalService someExternalService = serviceProvider.GetRequiredService<ISomeExternalService>();
 
         // Act
-        await myMediator.SendAsync(fooWritingCommand);
+        await myMediator.SendAsync(fooWritingCommand, _cancellationToken);
         
         // Assert
         Assert.NotEmpty(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"));

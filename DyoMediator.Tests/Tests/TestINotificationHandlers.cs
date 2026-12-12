@@ -7,6 +7,8 @@ namespace DyoMediator.Tests.Notifications;
 
 public class TestINotificationHandlers
 {
+    private CancellationToken _cancellationToken = TestContext.Current.CancellationToken;
+
     [Fact(DisplayName = "Dependency container has publisher")]
     public async Task TestDependencyContainerHasPublisher()
     {
@@ -37,7 +39,7 @@ public class TestINotificationHandlers
         DummyDomainEvent dummyDomainEvent = new(Guid.NewGuid(), DateTime.UtcNow, "TestEvent");
         var myPublisher = serviceProvider.GetRequiredService<IMyPublisher<IDummyDomainEvent>>();
         // Act
-        await myPublisher.PublishAsync(dummyDomainEvent);
+        await myPublisher.PublishAsync(dummyDomainEvent, _cancellationToken);
         // Assert
         List<IDummyDomainEvent> raisedEvents = sideEffectsHolder.RaisedEvents;
         Assert.Single(raisedEvents);
@@ -59,7 +61,7 @@ public class TestINotificationHandlers
         DummyDomainEvent dummyDomainEvent = new(Guid.NewGuid(), DateTime.UtcNow, "TestEvent");
         var myPublisher = serviceProvider.GetRequiredService<IMyPublisher<IDummyDomainEvent>>();
         // Act
-        await myPublisher.PublishAsync(dummyDomainEvent);
+        await myPublisher.PublishAsync(dummyDomainEvent, _cancellationToken);
         // Assert
         List<IDummyDomainEvent> raisedEvents = sideEffectsHolder.RaisedEvents;
         Assert.True(raisedEvents.Count == 2);
@@ -88,8 +90,8 @@ public class TestINotificationHandlers
         IMyPublisher<IDummyDomainEvent> myPublisher = serviceProvider.GetRequiredService<IMyPublisher<IDummyDomainEvent>>();
         IMyPublisher<IDummyIntegrationEvent> myIntegrationPublisher = serviceProvider.GetRequiredService<IMyPublisher<IDummyIntegrationEvent>>();
         // Act
-        await myPublisher.PublishAsync(dummyDomainEvent);
-        await myIntegrationPublisher.PublishAsync(dummyIntegrationEvent);
+        await myPublisher.PublishAsync(dummyDomainEvent, _cancellationToken);
+        await myIntegrationPublisher.PublishAsync(dummyIntegrationEvent, _cancellationToken);
 
         // Assert
         List<IDummyDomainEvent> raisedEvents = sideEffectsHolder.RaisedEvents;
