@@ -31,11 +31,11 @@ public class TestHeterogenousPlots
         SumRequest sum = new(2, 2);
         AnotherSumRequest anotherSum = new(2, 2);
         ISomeExternalService someExternalService = serviceProvider.GetRequiredService<ISomeExternalService>();
-
+        CancellationToken cancellationToken = TestContext.Current.CancellationToken;
         //Act
-        await myMediator.SendAsync(fooWritingCommand);
-        var sumResult = await myMediator.SendAsync<SumRequest, SumResponse>(sum);
-        var anotherSumResult = await myMediator.SendAsync<AnotherSumRequest, AnotherSumResponse>(anotherSum);
+        await myMediator.SendAsync(fooWritingCommand, cancellationToken);
+        var sumResult = await myMediator.SendAsync<SumRequest, SumResponse>(sum, cancellationToken);
+        var anotherSumResult = await myMediator.SendAsync<AnotherSumRequest, AnotherSumResponse>(anotherSum, cancellationToken);
 
         //Assert
         Assert.NotEmpty(someExternalService.GetValue(fooWritingCommand.Key + "-Handler"));

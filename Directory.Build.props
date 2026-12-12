@@ -4,9 +4,9 @@
 	  <ImplicitUsings>enable</ImplicitUsings>
 	  <Nullable>enable</Nullable>
 	  <LangVersion>preview</LangVersion>
-    <Version>0.3.3.0</Version>
-    <FileVersion>0.3.3.0</FileVersion>
-    <InformationalVersion>0.3.3.0.myversion</InformationalVersion>
-	<PackageVersion>0.3.3</PackageVersion>
+    <Version>0.4.3.0</Version>
+    <FileVersion>0.4.3.0</FileVersion>
+    <InformationalVersion>0.4.3.0.myversion</InformationalVersion>
+	<PackageVersion>0.4.3</PackageVersion>
   </PropertyGroup>
 </Project>
